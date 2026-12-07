@@ -6,8 +6,9 @@ import sys
 
 import boto3
 import requests
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 from databricks.sdk import WorkspaceClient
+from databricks.sdk.errors import DatabricksError
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -69,6 +70,6 @@ if __name__ == "__main__":
         try:
             upload_to_r2(payload, f"telemetry/{relative_path}")
             upload_to_unity_catalog(payload, relative_path)
-        except (ClientError, Exception) as e:
+        except (ClientError, BotoCoreError, DatabricksError) as e:
             print(f"Storage upload failed: {e}", file=sys.stderr)
             sys.exit(1)
