@@ -24,4 +24,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Lint Python code with Ruff
-        run: ruff check ingestion/
+        run: ruff check ingestion/ notebooks/
