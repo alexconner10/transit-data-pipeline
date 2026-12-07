@@ -2,10 +2,11 @@ import datetime
 import json
 import os
 import sys
-from dotenv import load_dotenv
+
 import boto3
-from botocore.exceptions import ClientError
 import requests
+from botocore.exceptions import ClientError
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -20,9 +21,7 @@ def get_r2_client():
     secret_key = os.getenv("R2_SECRET_ACCESS_KEY")
 
     if not all([account_id, access_key, secret_key]):
-        raise ValueError(
-            "Missing one or more R2 credentials in environment variables."
-        )
+        raise ValueError("Missing one or more R2 credentials in environment variables.")
 
     return boto3.client(
         "s3",
@@ -52,7 +51,7 @@ def upload_to_lake(data):
     s3 = get_r2_client()
     bucket_name = os.getenv("R2_BUCKET_NAME", "transit-raw-lake")
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     partition_path = f"year={now.year}/month={now.month:02d}/day={now.day:02d}"
     filename = f"transit_snapshot_{now.strftime('%H%M%S')}.json"
     s3_key = f"telemetry/{partition_path}/{filename}"
