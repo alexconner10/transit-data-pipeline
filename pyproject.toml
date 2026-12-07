@@ -1,0 +1,6 @@
+[tool.ruff]
+line-length = 110
+builtins = ["spark"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
