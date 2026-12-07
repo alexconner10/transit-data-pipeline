@@ -1,0 +1,35 @@
+name: Scheduled Transit Telemetry Ingestion
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'  # Runs automatically every 30 minutes
+  workflow_dispatch:        # Adds a "Run workflow" button in the GitHub UI
+
+jobs:
+  ingest-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run TfL ingestion script
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          # Uncomment below once you add the Databricks Unity Catalog upload:
+          # DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          # DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: python ingestion/fetch_transit.py
