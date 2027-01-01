@@ -32,4 +32,10 @@ jobs:
           # Uncomment below once you add the Databricks Unity Catalog upload:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-        run: python ingestion/fetch_transit.py
+        run: python ingestion/fetch_transit.
+      
+      - name: Run Weather ingestion script
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: python ingestion/fetch_weather.py
